@@ -22,7 +22,9 @@ then helps you walk to it. It just listens: it joins no network and sends nothin
   (`firmware/src/makers.h`, 58 makers). Hikvision, Dahua, Wyze, Arlo, Ring and other
   camera makers count towards a camera. Phones and laptops (Apple, Samsung, Intel, or a
   random address) uploading steadily are shown as **uploading**, like a video call or a
-  backup, not as cameras.
+  backup. One uploading as hard and as steadily as a camera (at least 10 KB/s, in most
+  listens) is shown as a **possible camera**, as an old phone can be used as one. A video
+  call can look the same, so check it.
 - **Following.** Tap a device and the CoreS3 stays on its channel and shows its signal
   strength, with Warmer and Colder. Higher is closer.
 

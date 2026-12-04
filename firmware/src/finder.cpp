@@ -11,7 +11,9 @@
 //     Wyze...) or an unknown or gadget maker.
 //   - Possible: a weaker or less steady version of that, or a camera maker that is quiet.
 //   - Uploading: a phone or computer (random address, or Apple, Intel...) uploading
-//     steadily, like a video call or a backup. Shown, but not called a camera.
+//     steadily, like a video call or a backup. Shown, but not called a camera, unless it
+//     uploads as hard and as steadily as a camera does: then it is a possible camera, as an
+//     old phone can be used as one.
 // Tap a device to follow it: the CoreS3 stays on its channel and shows its signal strength,
 // so you can walk towards it.
 //
@@ -161,7 +163,7 @@ static void endDwell(uint8_t channel, uint32_t ms) {
     bool upMostly = d.upRate > 2 * d.downRate;
     bool strong = judged && d.steady >= 0.6f && d.upRate >= 10000 && upMostly;
     bool some = judged && d.steady >= 0.4f && d.upRate >= 3000 && upMostly;
-    if (kind == 'p') d.verdict = some ? UPLOADING : QUIET;
+    if (kind == 'p') d.verdict = strong ? POSSIBLE : some ? UPLOADING : QUIET;   // a phone can be a camera
     else if (kind == 'c') d.verdict = some ? LIKELY : POSSIBLE;
     else d.verdict = strong ? LIKELY : some ? POSSIBLE : QUIET;
   }
